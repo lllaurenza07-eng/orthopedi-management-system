@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. Indonesia Teknologi Medisins | Implan Ortopedi Presisi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-light: #7BC67E;
+    --green-mid: #4CAF82;
+    --green-dark: #1B6B45;
+    --teal: #0D7C66;
+    --teal-dark: #0A5C4A;
+    --blue-light: #87CEEB;
+    --blue-mid: #4A90D9;
+    --navy: #0B2545;
+    --white: #FFFFFF;
+    --off-white: #F8FFFE;
+    --gray-light: #F0F7F4;
+    --gray-mid: #D0E8E0;
+    --gray-text: #5A6B63;
+    --gold: #C9A84C;
+    --shadow: 0 8px 32px rgba(13, 124, 102, 0.15);
+    --shadow-lg: 0 20px 60px rgba(13, 124, 102, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 2px 30px rgba(13,124,102,0.12);
+    padding: 0.75rem 2rem;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--green-mid), var(--teal));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    color: white;
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .nav-logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-logo-sub {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.65rem;
+    color: var(--teal);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links a:hover {
+    background: var(--gray-light);
+    color: var(--teal);
+  }
+
+  .nav-links a.active {
+    background: var(--teal);
+    color: white;
+  }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--green-mid), var(--teal)) !important;
+    color: white !important;
+    padding: 0.6rem 1.2rem !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--teal-dark) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(13,124,102,0.3) !important;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ===== PAGES ===== */
+  .page {
+    display: none;
+    min-height: 100vh;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #E8F7F0 0%, #D0EEE4 30%, #C5E8F7 70%, #D8F0FC 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(75,195,130,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(74,144,217,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  .hero-shape-1 {
+    width: 300px; height: 300px;
+    background: var(--green-mid);
+    top: 10%; right: 15%;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero-shape-2 {
+    width: 200px; height: 200px;
+    background: var(--blue-mid);
+    bottom: 20%; right: 5%;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  .hero-shape-3 {
+    width: 150px; height: 150px;
+    background: var(--teal);
+    top: 40%; left: 5%;
+    animation: float 7s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    border: 1px solid var(--gray-mid);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(13,124,102,0.1);
+  }
+
+  .hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green-mid);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 span {
+    color: var(--teal);
+    font-style: italic;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--gray-text);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green-mid), var(--teal));
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    transition: all 0.3s;
+    box-shadow: 0 6px 20px rgba(13,124,102,0.3);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(13,124,102,0.4);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--teal);
+    padding: 0.9rem 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: 2px solid var(--gray-mid);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-end;
+  }
+
+  .hero-card-main {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card-main::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green-mid), var(--teal), var(--blue-mid));
+  }
+
+  .hero-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .hero-stat {
+    text-align: center;
+    padding: 1rem;
+    background: var(--gray-light);
+    border-radius: 12px;
+  }
+
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.7rem;
+    color: var(--gray-text);
+    font-weight: 600;
+    margin-top: 0.3rem;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-badges-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .hero-cert-badge {
+    background: white;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .cert-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: white;
+  }
+
+  /* ===== WAVE DIVIDER ===== */
+  .wave-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin-top: -2px;
+  }
+
+  .wave-divider svg {
+    display: block;
+    width: 100%;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title span {
+    color: var(--teal);
+    font-style: italic;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--gray-text);
+    line-height: 1.8;
+    max-width: 600px;
+  }
+
+  /* ===== ABOUT PREVIEW (HOME) ===== */
+  .about-preview {
+    background: var(--white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--gray-text);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--gray-light);
+    border-radius: 12px;
+    border-left: 3px solid var(--teal);
+  }
+
+  .highlight-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--green-mid), var(--teal));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .highlight-text strong {
+    display: block;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.9rem;
+  }
+
+  .highlight-text span {
+    font-size: 0.8rem;
+    color: var(--gray-text);
+  }
+
+  .about-visual-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .info-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(13,124,102,0.08);
+  }
+
+  .info-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .info-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .info-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .info-card p {
+    font-size: 0.85rem;
+    color: var(--gray-text);
+    line-height: 1.7;
+  }
+
+  /* ===== PRODUCT PREVIEW ===== */
+  .products-preview {
+    background: var(--gray-light);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 20px rgba(13,124,102,0.08);
+    border: 1px solid rgba(13,124,102,0.06);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(13,124,102,0.2);
+  }
+
+  .product-card-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, rgba(75,195,130,0.1), rgba(13,124,102,0.15));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .product-card-cat {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .product-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-card p {
+    font-size: 0.82rem;
+    color: var(--gray-text);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .product-card-tag {
+    display: inline-block;
+    background: rgba(13,124,102,0.08);
+    color: var(--teal);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+  }
+
+  /* ===== CERT STRIP ===== */
+  .cert-strip {
+    background: var(--navy);
+    padding: 3rem 2rem;
+  }
+
+  .cert-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cert-strip-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: white;
+    opacity: 0.7;
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  .cert-badges-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cert-badge-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+  }
+
+  .cert-badge-item:hover {
+    background: rgba(75,195,130,0.2);
+    border-color: var(--green-mid);
+    transform: translateY(-2px);
+  }
+
+  .cert-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green-mid);
+    border-radius: 50%;
+  }
+
+  /* ===== STATS ===== */
+  .stats-section {
+    background: linear-gradient(135deg, var(--teal-dark), var(--navy));
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .stats-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--green-light);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: auto;
+  }
+
+  /* ===== ABOUT PAGE ===== */
+  .page-hero {
+    background: linear-gradient(135deg, #E8F7F0, #C5E8F7);
+    padding: 8rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%2313B87B' fill-opacity='0.04'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .page-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .page-hero p {
+    color: var(--gray-text);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .about-full {
+    background: white;
+    padding: 5rem 2rem;
+  }
+
+  .about-full-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-full-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .about-full-text p {
+    color: var(--gray-text);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .about-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 100px;
+  }
+
+  .sidebar-card {
+    background: var(--gray-light);
+    border-radius: 20px;
+    padding: 1.75rem;
+    border-left: 4px solid var(--teal);
+  }
+
+  .sidebar-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .sidebar-card p, .sidebar-card li {
+    font-size: 0.85rem;
+    color: var(--gray-text);
+    line-height: 1.7;
+  }
+
+  .sidebar-card ul {
+    padding-left: 1.25rem;
+  }
+
+  .sidebar-card li {
+    margin-bottom: 0.4rem;
+  }
+
+  /* VISI MISI */
+  .visi-misi {
+    background: var(--gray-light);
+    padding: 5rem 2rem;
+  }
+
+  .vm-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .vm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .vm-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .vm-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gray-mid);
+  }
+
+  .vm-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .vm-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .vm-card p {
+    color: var(--gray-text);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  .misi-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .misi-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .misi-num {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--green-mid), var(--teal));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .misi-text {
+    font-size: 0.9rem;
+    color: var(--gray-text);
+    line-height: 1.7;
+  }
+
+  /* ===== PRODUCTS PAGE ===== */
+  .products-page {
+    padding: 5rem 2rem;
+    background: white;
+  }
+
+  .products-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-bottom: 3rem;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .filter-tab {
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    border: 2px solid var(--gray-mid);
+    background: white;
+    color: var(--gray-text);
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .filter-tab:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .filter-tab.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  .products-full-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-full-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 20px rgba(13,124,102,0.08);
+    border: 1.5px solid rgba(13,124,102,0.08);
+    transition: all 0.3s;
+  }
+
+  .product-full-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(13,124,102,0.25);
+  }
+
+  .product-full-card.hidden {
+    display: none;
+  }
+
+  .pf-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(75,195,130,0.12), rgba(13,124,102,0.18));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .pf-cat {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .pf-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .pf-desc {
+    font-size: 0.8rem;
+    color: var(--gray-text);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .pf-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .pf-size-tag {
+    background: var(--gray-light);
+    color: var(--teal);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 50px;
+  }
+
+  .pf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(13,124,102,0.06);
+    color: var(--teal);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    border: 1px solid rgba(13,124,102,0.15);
+  }
+
+  /* ===== CERTIFICATIONS PAGE ===== */
+  .certs-page {
+    padding: 5rem 2rem;
+    background: white;
+  }
+
+  .certs-grid {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .cert-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(13,124,102,0.08);
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .cert-card-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  .cert-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .cert-card-num {
+    display: inline-block;
+    background: rgba(13,124,102,0.08);
+    color: var(--teal);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+  }
+
+  .cert-card p {
+    font-size: 0.85rem;
+    color: var(--gray-text);
+    line-height: 1.7;
+  }
+
+  .cert-card-valid {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gray-mid);
+    font-size: 0.75rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .legalitas-section {
+    background: var(--gray-light);
+    padding: 5rem 2rem;
+  }
+
+  .legalitas-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .legalitas-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .legalitas-table th {
+    background: linear-gradient(135deg, var(--teal-dark), var(--navy));
+    color: white;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .legalitas-table td {
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    color: var(--gray-text);
+    border-bottom: 1px solid var(--gray-mid);
+  }
+
+  .legalitas-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .legalitas-table tr:hover td {
+    background: var(--gray-light);
+  }
+
+  .legalitas-table td:first-child {
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(75,195,130,0.1);
+    color: var(--green-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    border: 1px solid rgba(75,195,130,0.3);
+  }
+
+  /* ===== CONTACT PAGE ===== */
+  .contact-page {
+    padding: 5rem 2rem;
+    background: white;
+  }
+
+  .contact-grid {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .contact-info p {
+    color: var(--gray-text);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--gray-light);
+    border-radius: 16px;
+  }
+
+  .contact-item-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--green-mid), var(--teal));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-text strong {
+    display: block;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-item-text span {
+    font-size: 0.85rem;
+    color: var(--gray-text);
+    line-height: 1.5;
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #25D366;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 1.5rem;
+    transition: all 0.3s;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+  }
+
+  .wa-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+    background: #20BA5C;
+  }
+
+  .contact-form-wrap {
+    background: var(--gray-light);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .contact-form-wrap h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.75rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.3px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--gray-mid);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: var(--navy);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--teal);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--green-mid), var(--teal));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 20px rgba(13,124,102,0.25);
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(13,124,102,0.35);
+  }
+
+  /* ===== MAP ===== */
+  .map-section {
+    background: var(--gray-light);
+    padding: 3rem 2rem 5rem;
+  }
+
+  .map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .map-embed {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 2rem;
+  }
+
+  .map-embed iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+    display: block;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    padding: 4rem 2rem 2rem;
+    color: white;
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand .tagline {
+    font-size: 0.75rem;
+    color: var(--green-light);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .social-icon:hover {
+    background: var(--teal);
+    transform: translateY(-2px);
+  }
+
+  .footer-col h4 {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .footer-links a:hover {
+    color: var(--green-light);
+  }
+
+  .footer-contact-item {
+    display: flex;
+    gap: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+
+  .footer-contact-item span:first-child {
+    color: var(--green-light);
+    flex-shrink: 0;
+  }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-bottom-badges {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .footer-mini-badge {
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== MOBILE NAV MENU ===== */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 999;
+    padding: 5rem 2rem 2rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+  }
+
+  .mobile-menu a {
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+
+  .mobile-menu a:hover, .mobile-menu a.active {
+    background: var(--gray-light);
+    color: var(--teal);
+  }
+
+  .mobile-menu-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 40px;
+    height: 40px;
+    background: var(--gray-light);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--navy);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .hero-content { gap: 2rem; }
+    .about-grid { gap: 3rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .certs-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { align-items: center; }
+    .hero-btns { justify-content: center; }
+    .about-grid, .about-full-grid, .vm-grid, .contact-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-sidebar { position: static; }
+  }
+
+  @media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-badges-row { justify-content: center; }
+    section { padding: 3rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">IT</div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-main">PT. ITEKMED</span>
+      <span class="nav-logo-sub">Implan Ortopedi</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Beranda</a></li>
+    <li><a href="#" onclick="showPage('about')" class="nav-link" data-page="about">Tentang Kami</a></li>
+    <li><a href="#" onclick="showPage('products')" class="nav-link" data-page="products">Produk</a></li>
+    <li><a href="#" onclick="showPage('certs')" class="nav-link" data-page="certs">Sertifikasi</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-link nav-cta" data-page="contact">Hubungi Kami</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobileMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
+  <a href="#" onclick="showPage('home');toggleMobileMenu()">🏠 Beranda</a>
+  <a href="#" onclick="showPage('about');toggleMobileMenu()">🏢 Tentang Kami</a>
+  <a href="#" onclick="showPage('products');toggleMobileMenu()">🦴 Produk</a>
+  <a href="#" onclick="showPage('certs');toggleMobileMenu()">📋 Sertifikasi</a>
+  <a href="#" onclick="showPage('contact');toggleMobileMenu()">📞 Hubungi Kami</a>
+</div>
+
+<!-- ========== PAGE: HOME ========== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+      <div class="hero-shape hero-shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Produsen Pertama di Jawa Tengah
+        </div>
+        <h1>Implan Ortopedi <span>Presisi</span>, Karya Anak Bangsa</h1>
+        <p class="hero-desc">PT. Indonesia Teknologi Medisins hadir untuk memperkuat ketahanan produk alat kesehatan nasional. Kami memproduksi implan ortopedi berkualitas tinggi dari bahan Medical Grade Stainless Steel, bersertifikat CPAKB dan terdaftar resmi di Kemenkes RI.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-primary" onclick="showPage('products')">🦴 Lihat Produk</a>
+          <a href="#" class="btn-secondary" onclick="showPage('contact')">📞 Hubungi Kami</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="hero-card-title">Keunggulan Kami</div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-num">2</div>
+              <div class="hero-stat-label">Lisensi AKD Kemenkes</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">2</div>
+              <div class="hero-stat-label">Sertifikat TKDN</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">100+</div>
+              <div class="hero-stat-label">Varian Produk</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">#1</div>
+              <div class="hero-stat-label">Di Jawa Tengah</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-badges-row">
+          <div class="hero-cert-badge">
+            <div class="cert-icon" style="background:linear-gradient(135deg,#4CAF82,#0D7C66)">CP</div>
+            CPAKB
+          </div>
+          <div class="hero-cert-badge">
+            <div class="cert-icon" style="background:linear-gradient(135deg,#C9A84C,#A0782A)">TK</div>
+            TKDN
+          </div>
+          <div class="hero-cert-badge">
+            <div class="cert-icon" style="background:linear-gradient(135deg,#4A90D9,#2B6CB0)">eC</div>
+            e-Katalog LKPP
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg"><path fill="#ffffff" d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/></svg>
+  </div>
+
+  <!-- ABOUT PREVIEW -->
+  <section class="about-preview">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text fade-up">
+          <div class="section-label">Tentang Kami</div>
+          <h2 class="section-title">Manufaktur Implan Ortopedi <span>Pertama</span> di Jawa Tengah</h2>
+          <p>PT. Indonesia Teknologi Medisins adalah perusahaan manufaktur alat kesehatan implan ortopedi yang berdiri dengan semangat kemandirian bangsa. Kami hadir untuk menjawab kebutuhan nasional akan implan ortopedi berkualitas tinggi yang diproduksi oleh anak bangsa.</p>
+          <p>Berdasarkan data Kemenkes tahun 2022, kebutuhan implan nasional mencapai <strong>400.000 pieces per tahun</strong>, sementara kapasitas produksi dalam negeri baru sekitar 285.000 pieces. PT. ITEKMED hadir untuk mengisi kesenjangan ini dengan produk berstandar tinggi.</p>
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <div class="highlight-icon">🏭</div>
+              <div class="highlight-text">
+                <strong>Produsen Pertama di Jawa Tengah</strong>
+                <span>Menjadi pelopor industri implan ortopedi lokal di Jawa Tengah</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">🔬</div>
+              <div class="highlight-text">
+                <strong>Medical Grade Stainless Steel</strong>
+                <span>Bahan baku berkualitas tinggi sesuai standar medis internasional</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">📋</div>
+              <div class="highlight-text">
+                <strong>Terdaftar e-Katalog LKPP</strong>
+                <span>Dapat diakses dan dipesan melalui sistem pengadaan nasional</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual-cards fade-up fade-up-delay-2">
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background:linear-gradient(135deg,rgba(75,195,130,0.15),rgba(13,124,102,0.2))">🦴</div>
+              <h3>Bone Screw</h3>
+            </div>
+            <p>Tersedia dalam berbagai tipe: Cortical, Cancellous, Locking, Malloelar, dan Schanz Screw dengan berbagai ukuran diameter dan panjang sesuai kebutuhan klinis.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background:linear-gradient(135deg,rgba(74,144,217,0.15),rgba(43,108,176,0.2))">🔩</div>
+              <h3>Bone Plate</h3>
+            </div>
+            <p>Lebih dari 50 varian bone plate untuk berbagai kebutuhan bedah ortopedi, mulai dari mini plate hingga plate rekonstruksi asetabular dan femur distal.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(160,120,42,0.2))">🔧</div>
+              <h3>Instrument Set</h3>
+            </div>
+            <p>Set instrumen ortopedi lengkap beserta kontainer sterilisasi berbagai ukuran untuk mendukung prosedur bedah yang presisi dan higienis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE -->
+  <div class="wave-divider" style="background:white">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg"><path fill="#F0F7F4" d="M0,20 C480,70 960,0 1440,50 L1440,80 L0,80 Z"/></svg>
+  </div>
+
+  <!-- PRODUCT PREVIEW -->
+  <section class="products-preview">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:0.5rem">
+        <div>
+          <div class="section-label">Produk Unggulan</div>
+          <h2 class="section-title">Produk <span>Berkualitas</span> Tinggi</h2>
+        </div>
+        <a href="#" class="btn-secondary" onclick="showPage('products')">Lihat Semua →</a>
+      </div>
+      <div class="products-grid">
+        <div class="product-card fade-up">
+          <div class="product-card-icon">🦴</div>
+          <div class="product-card-cat">Bone Screw</div>
+          <h3>Cortical Screw</h3>
+          <p>Tersedia dalam ukuran 1.5mm hingga 4.5mm Self-Tapping, diproduksi dengan presisi tinggi dari Medical Grade Stainless Steel.</p>
+          <span class="product-card-tag">✓ Kemenkes AKD</span>
+        </div>
+        <div class="product-card fade-up fade-up-delay-1">
+          <div class="product-card-icon">🔩</div>
+          <div class="product-card-cat">Bone Screw</div>
+          <h3>Cancellous Screw</h3>
+          <p>Tersedia dalam varian 4.0mm dan 6.5mm dengan pilihan Full Thread dan 32mm Thread untuk berbagai kebutuhan fiksasi tulang.</p>
+          <span class="product-card-tag">✓ Kemenkes AKD</span>
+        </div>
+        <div class="product-card fade-up fade-up-delay-2">
+          <div class="product-card-icon">🔧</div>
+          <div class="product-card-cat">Bone Plate</div>
+          <h3>DCP Plate Series</h3>
+          <p>Narrow, Small, dan Broad DCP Plate dengan varian Locking tersedia dalam berbagai jumlah hole untuk kebutuhan fiksasi berbeda.</p>
+          <span class="product-card-tag">✓ TKDN Certified</span>
+        </div>
+        <div class="product-card fade-up fade-up-delay-3">
+          <div class="product-card-icon">🩺</div>
+          <div class="product-card-cat">Bone Plate</div>
+          <h3>Humerus Proximal Plate</h3>
+          <p>Tersedia dalam versi Left/Right dengan 3H hingga 12H, dirancang khusus untuk rekonstruksi fraktur humerus proksimal.</p>
+          <span class="product-card-tag">✓ TKDN Certified</span>
+        </div>
+        <div class="product-card fade-up fade-up-delay-1">
+          <div class="product-card-icon">⚗️</div>
+          <div class="product-card-cat">Bone Plate</div>
+          <h3>Acetabular Reconstruction Plate</h3>
+          <p>Tersedia dalam versi standar dan Locking, 3H hingga 22H, untuk rekonstruksi asetabular yang presisi dan kuat.</p>
+          <span class="product-card-tag">✓ TKDN Certified</span>
+        </div>
+        <div class="product-card fade-up fade-up-delay-2">
+          <div class="product-card-icon">🧰</div>
+          <div class="product-card-cat">Instrument</div>
+          <h3>Basic Orthopaedic Instrument Set</h3>
+          <p>Set instrumen bedah ortopedi lengkap termasuk screwdriver, drill bit, countersink, tap, sleeve, dan drill guide dalam satu kontainer steril.</p>
+          <span class="product-card-tag">✓ Made in Indonesia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERT STRIP -->
+  <div class="cert-strip">
+    <div class="cert-strip-inner">
+      <span class="cert-strip-label">Diakui & Tersertifikasi oleh</span>
+      <div class="cert-badges-row">
+        <div class="cert-badge-item"><div class="cert-dot"></div>CPAKB Kemenkes RI</div>
+        <div class="cert-badge-item"><div class="cert-dot"></div>AKD 21302520387</div>
+        <div class="cert-badge-item"><div class="cert-dot"></div>AKD 21302520388</div>
+        <div class="cert-badge-item"><div class="cert-dot"></div>TKDN Certified</div>
+        <div class="cert-badge-item"><div class="cert-dot"></div>Bangga Buatan Indonesia</div>
+        <div class="cert-badge-item"><div class="cert-dot"></div>e-Katalog LKPP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item fade-up">
+        <div class="stat-number" data-target="2">0</div>
+        <div class="stat-label">Lisensi AKD<br>Kemenkes RI</div>
+      </div>
+      <div class="stat-item fade-up fade-up-delay-1">
+        <div class="stat-number" data-target="2">0</div>
+        <div class="stat-label">Sertifikat<br>TKDN</div>
+      </div>
+      <div class="stat-item fade-up fade-up-delay-2">
+        <div class="stat-number" data-target="100">0</div>
+        <div class="stat-label">Varian<br>Produk</div>
+      </div>
+      <div class="stat-item fade-up fade-up-delay-3">
+        <div class="stat-number" data-target="1">0</div>
+        <div class="stat-label">Sertifikat<br>CPAKB</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>PT. Indonesia Teknologi Medisins</h3>
+        <p class="tagline">ITEKMED · Implan Ortopedi Presisi</p>
+        <p>Manufaktur dan supplier alat kesehatan implan ortopedi berkualitas tinggi, karya anak bangsa Indonesia. Terdaftar resmi di Kemenkes RI dan e-Katalog LKPP.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon">📘</a>
+          <a href="#" class="social-icon">📸</a>
+          <a href="#" class="social-icon">💼</a>
+          <a href="https://wa.me/6282226564599" class="social-icon">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Beranda</a></li>
+          <li><a onclick="showPage('about')">Tentang Kami</a></li>
+          <li><a onclick="showPage('products')">Produk</a></li>
+          <li><a onclick="showPage('certs')">Sertifikasi</a></li>
+          <li><a onclick="showPage('contact')">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Produk</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('products')">Bone Screw</a></li>
+          <li><a onclick="showPage('products')">Bone Plate</a></li>
+          <li><a onclick="showPage('products')">Instrument Set</a></li>
+          <li><a onclick="showPage('products')">Kirschner Wire</a></li>
+          <li><a onclick="showPage('products')">Cerclage Wire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <div class="footer-contact-item">
+          <span>📍</span>
+          <span>Jl. Industri IV No.16, Muktiharjo Lor, Genuk, Semarang 50111</span>
+        </div>
+        <div class="footer-contact-item">
+          <span>📞</span>
+          <span>0822-2656-4599<br>0882-0062-51909</span>
+        </div>
+        <div class="footer-contact-item">
+          <span>✉️</span>
+          <span>ptindotek.jateng@gmail.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PT. Indonesia Teknologi Medisins. Hak cipta dilindungi.</p>
+      <div class="footer-bottom-badges">
+        <span class="footer-mini-badge">CPAKB</span>
+        <span class="footer-mini-badge">TKDN</span>
+        <span class="footer-mini-badge">e-Katalog LKPP</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- end page-home -->
+
+
+<!-- ========== PAGE: ABOUT ========== -->
+<div class="page" id="page-about">
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label" style="justify-content:center">Tentang Kami</div>
+      <h1>Karya Anak Bangsa<br>untuk Kesehatan Indonesia</h1>
+      <p>PT. ITEKMED adalah produsen implan ortopedi pertama di Jawa Tengah, hadir untuk memperkuat kemandirian industri alat kesehatan dalam negeri.</p>
+    </div>
+  </div>
+
+  <div class="about-full">
+    <div class="about-full-grid">
+      <div class="about-full-text">
+        <h2>Profil Perusahaan</h2>
+        <p>PT. Indonesia Teknologi Medisins (disingkat PT. ITEKMED) adalah perusahaan swasta nasional yang bergerak di bidang manufaktur dan supplier alat kesehatan implan ortopedi berkualitas tinggi. Perusahaan ini merupakan yang pertama di Jawa Tengah dalam kategori produksi implan ortopedi, berlokasi di Kawasan Industri LIK, Kota Semarang.</p>
+        <p>Berdiri dengan semangat kebanggaan produk dalam negeri, PT. ITEKMED hadir menjawab kesenjangan antara kebutuhan nasional implan ortopedi yang mencapai sekitar <strong>400.000 pieces per tahun</strong> dan kapasitas produksi dalam negeri yang masih berkisar 285.000 pieces. Kehadiran kami di Jawa Tengah diharapkan dapat mendukung pemerataan dan peningkatan kemampuan nasional TKDN AKD.</p>
+        <p>Seluruh produk kami diproduksi dari bahan <strong>Medical Grade Stainless Steel</strong> berkualitas tinggi, dikerjakan oleh tenaga-tenaga anak bangsa yang berpengalaman, kompeten, dan berdedikasi tinggi. Hasilnya adalah produk AKD dengan harga sangat kompetitif, presisi, dan kualitas tinggi yang mampu bersaing di pasar nasional.</p>
+
+        <h2 style="margin-top:2.5rem">Legalitas Perusahaan</h2>
+        <p>Perusahaan kami telah memiliki seluruh perizinan yang dibutuhkan sebagai produsen alat kesehatan resmi di Indonesia, termasuk Sertifikat CPAKB dari Kemenkes RI, dua Nomor Izin Edar (NIE) resmi, sertifikat TKDN, dan terdaftar di e-Katalog LKPP untuk kemudahan pengadaan oleh instansi pemerintah dan rumah sakit.</p>
+        <p>Dengan No. Induk Berusaha (NIB): <strong>0606220039479</strong> dan telah tercatat dalam sistem Administrasi Badan Hukum Republik Indonesia, PT. ITEKMED berkomitmen untuk terus beroperasi sesuai dengan ketentuan perundang-undangan yang berlaku.</p>
+      </div>
+      <div class="about-sidebar">
+        <div class="sidebar-card">
+          <h4>🏢 Data Perusahaan</h4>
+          <ul>
+            <li><strong>Nama:</strong> PT. Indonesia Teknologi Medisins</li>
+            <li><strong>Singkatan:</strong> PT. ITEKMED</li>
+            <li><strong>NIB:</strong> 0606220039479</li>
+            <li><strong>Jenis:</strong> Swasta Nasional (PMDN)</li>
+            <li><strong>Status:</strong> Tertutup (Tidak Terbatas)</li>
+          </ul>
+        </div>
+        <div class="sidebar-card">
+          <h4>📍 Alamat Kantor & Pabrik</h4>
+          <p>Jalan Industri Kawasan LIK Blok IV Nomor 16, Desa/Kelurahan Muktiharjo Lor, Kecamatan Genuk, Kota Semarang, Provinsi Jawa Tengah, Kode Pos 50111</p>
+        </div>
+        <div class="sidebar-card">
+          <h4>📞 Kontak</h4>
+          <p>📱 0822-2656-4599<br>📱 0882-0062-51909<br>✉️ ptindotek.jateng@gmail.com</p>
+        </div>
+        <div class="sidebar-card">
+          <h4>🏆 Sertifikasi</h4>
+          <ul>
+            <li>CPAKB – Kemenkes RI</li>
+            <li>AKD No. 21302520387</li>
+            <li>AKD No. 21302520388</li>
+            <li>TKDN No. 6462/TKDN/IK/XI/2023</li>
+            <li>TKDN No. 7087/TKDN/IK/XI/2023</li>
+            <li>Terdaftar e-Katalog LKPP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISI MISI -->
+  <div class="visi-misi">
+    <div class="vm-container">
+      <div style="text-align:center;margin-bottom:1rem">
+        <div class="section-label" style="justify-content:center">Arah & Tujuan</div>
+        <h2 class="section-title" style="text-align:center">Visi & <span>Misi</span></h2>
+      </div>
+      <div class="vm-grid">
+        <div class="vm-card">
+          <div class="vm-card-header">
+            <div class="vm-icon" style="background:linear-gradient(135deg,rgba(75,195,130,0.15),rgba(13,124,102,0.2))">🎯</div>
+            <h3>Visi Perusahaan</h3>
+          </div>
+          <p>Menjadikan PT. Indonesia Teknologi Medisins sebagai produsen manufaktur alat kesehatan karya anak bangsa yang <strong>berkualitas, presisi, dan berdaya saing tinggi</strong> di tingkat nasional maupun internasional.</p>
+        </div>
+        <div class="vm-card">
+          <div class="vm-card-header">
+            <div class="vm-icon" style="background:linear-gradient(135deg,rgba(74,144,217,0.15),rgba(43,108,176,0.2))">🚀</div>
+            <h3>Misi Perusahaan</h3>
+          </div>
+          <ul class="misi-list">
+            <li class="misi-item">
+              <div class="misi-num">1</div>
+              <div class="misi-text">Memberdayakan SDM anak bangsa melalui peningkatan kompetensi dan skill untuk mendukung ketahanan produk alat kesehatan dalam negeri.</div>
+            </li>
+            <li class="misi-item">
+              <div class="misi-num">2</div>
+              <div class="misi-text">Melaksanakan proses produksi alat kesehatan yang baik, berkualitas, dan presisi sesuai dengan standar legalitas dan perizinan yang terukur.</div>
+            </li>
+            <li class="misi-item">
+              <div class="misi-num">3</div>
+              <div class="misi-text">Menjadi mitra terpercaya bagi tenaga medis, khususnya dokter ortopedi, melalui produk yang berkualitas dan mudah digunakan.</div>
+            </li>
+            <li class="misi-item">
+              <div class="misi-num">4</div>
+              <div class="misi-text">Menjadi tuan rumah di negeri sendiri dengan menghasilkan produk alat kesehatan yang berdaya saing dan terjangkau.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>PT. Indonesia Teknologi Medisins</h3>
+        <p class="tagline">ITEKMED · Implan Ortopedi Presisi</p>
+        <p>Manufaktur dan supplier alat kesehatan implan ortopedi berkualitas tinggi, karya anak bangsa Indonesia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Beranda</a></li>
+          <li><a onclick="showPage('about')">Tentang Kami</a></li>
+          <li><a onclick="showPage('products')">Produk</a></li>
+          <li><a onclick="showPage('certs')">Sertifikasi</a></li>
+          <li><a onclick="showPage('contact')">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <div class="footer-contact-item"><span>📍</span><span>Jl. Industri IV No.16, Semarang</span></div>
+        <div class="footer-contact-item"><span>📞</span><span>0822-2656-4599</span></div>
+        <div class="footer-contact-item"><span>✉️</span><span>ptindotek.jateng@gmail.com</span></div>
+      </div>
+      <div class="footer-col">
+        <h4>Sertifikasi</h4>
+        <ul class="footer-links">
+          <li><a>CPAKB Kemenkes</a></li>
+          <li><a>AKD 21302520387</a></li>
+          <li><a>AKD 21302520388</a></li>
+          <li><a>TKDN Certified</a></li>
+          <li><a>e-Katalog LKPP</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PT. Indonesia Teknologi Medisins. Hak cipta dilindungi.</p>
+      <div class="footer-bottom-badges">
+        <span class="footer-mini-badge">CPAKB</span>
+        <span class="footer-mini-badge">TKDN</span>
+        <span class="footer-mini-badge">e-Katalog LKPP</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- end page-about -->
+
+
+<!-- ========== PAGE: PRODUCTS ========== -->
+<div class="page" id="page-products">
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label" style="justify-content:center">Katalog Produk</div>
+      <h1>Produk Implan <span style="color:var(--teal);font-style:italic">Ortopedi</span></h1>
+      <p>Semua produk diproduksi dari Medical Grade Stainless Steel, bersertifikat TKDN, dan terdaftar resmi di Kemenkes RI.</p>
+    </div>
+  </div>
+
+  <section class="products-page">
+    <div class="products-header">
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterProducts('all',this)">Semua Produk</button>
+        <button class="filter-tab" onclick="filterProducts('screw',this)">🦴 Bone Screw</button>
+        <button class="filter-tab" onclick="filterProducts('plate',this)">🔩 Bone Plate</button>
+        <button class="filter-tab" onclick="filterProducts('wire',this)">〰️ Wire</button>
+        <button class="filter-tab" onclick="filterProducts('instrument',this)">🔧 Instrument</button>
+      </div>
+    </div>
+
+    <div class="products-full-grid" id="productsGrid">
+
+      <!-- BONE SCREWS -->
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cortical Screw 1.5mm</div>
+        <div class="pf-desc">Sekrup kortikal ukuran kecil untuk fiksasi tulang kecil. Diproduksi presisi dari SS Medical Grade.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">1.5×6mm</span><span class="pf-size-tag">1.5×8mm</span><span class="pf-size-tag">1.5×10mm</span>
+          <span class="pf-size-tag">1.5×12mm</span><span class="pf-size-tag">1.5×14mm</span><span class="pf-size-tag">1.5×16mm</span>
+          <span class="pf-size-tag">1.5×18mm</span><span class="pf-size-tag">1.5×20mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cortical Screw 2.0mm</div>
+        <div class="pf-desc">Sekrup kortikal 2.0mm untuk aplikasi ortopedi yang membutuhkan fiksasi lebih kuat dari 1.5mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">2.0×6mm</span><span class="pf-size-tag">2.0×8mm</span><span class="pf-size-tag">2.0×10mm</span>
+          <span class="pf-size-tag">2.0×12mm</span><span class="pf-size-tag">2.0×14mm</span><span class="pf-size-tag">2.0×16mm</span>
+          <span class="pf-size-tag">2.0×18mm</span><span class="pf-size-tag">2.0×20mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cortical Screw 2.4mm</div>
+        <div class="pf-desc">Sekrup kortikal standar untuk fiksasi fraktur pada tulang kecil dan menengah.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">2.4×6mm</span><span class="pf-size-tag">2.4×8mm</span><span class="pf-size-tag">2.4×10mm</span>
+          <span class="pf-size-tag">2.4×12mm</span><span class="pf-size-tag">2.4×14mm</span><span class="pf-size-tag">2.4×16mm</span>
+          <span class="pf-size-tag">2.4×20mm</span><span class="pf-size-tag">2.4×24mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cortical Screw 2.7mm</div>
+        <div class="pf-desc">Sekrup kortikal 2.7mm untuk fiksasi tulang menengah dengan berbagai pilihan panjang.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">2.7×6mm</span><span class="pf-size-tag">2.7×8mm</span><span class="pf-size-tag">2.7×10mm</span>
+          <span class="pf-size-tag">2.7×12mm</span><span class="pf-size-tag">2.7×16mm</span><span class="pf-size-tag">2.7×20mm</span>
+          <span class="pf-size-tag">2.7×24mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cortical Screw 3.5mm Self Tapping</div>
+        <div class="pf-desc">Sekrup kortikal Self-Tapping 3.5mm, memudahkan pemasangan tanpa pre-tapping, tersedia dalam pilihan panjang yang sangat beragam.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">3.5×10mm</span><span class="pf-size-tag">3.5×12mm</span><span class="pf-size-tag">3.5×14mm</span>
+          <span class="pf-size-tag">3.5×16mm</span><span class="pf-size-tag">3.5×20mm</span><span class="pf-size-tag">3.5×24mm</span>
+          <span class="pf-size-tag">3.5×30mm</span><span class="pf-size-tag">3.5×40mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cortical Screw 4.5mm Self Tapping</div>
+        <div class="pf-desc">Sekrup kortikal besar 4.5mm Self-Tapping untuk fiksasi tulang besar dengan kisaran panjang 10mm–70mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">4.5×10mm</span><span class="pf-size-tag">4.5×14mm</span><span class="pf-size-tag">4.5×20mm</span>
+          <span class="pf-size-tag">4.5×30mm</span><span class="pf-size-tag">4.5×40mm</span><span class="pf-size-tag">4.5×50mm</span>
+          <span class="pf-size-tag">4.5×60mm</span><span class="pf-size-tag">4.5×70mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cancellous Screw 4.0mm Full Thread</div>
+        <div class="pf-desc">Sekrup cancellous Full Thread 4.0mm untuk fiksasi tulang cancellous. Pilihan panjang 12–60mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">4.0×12mm</span><span class="pf-size-tag">4.0×16mm</span><span class="pf-size-tag">4.0×20mm</span>
+          <span class="pf-size-tag">4.0×26mm</span><span class="pf-size-tag">4.0×30mm</span><span class="pf-size-tag">4.0×45mm</span>
+          <span class="pf-size-tag">4.0×55mm</span><span class="pf-size-tag">4.0×60mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cancellous Screw 4.0mm 32mm Thread</div>
+        <div class="pf-desc">Sekrup cancellous 4.0mm dengan ulir 32mm untuk fiksasi yang membutuhkan grip pada area tertentu.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">4.0×12mm</span><span class="pf-size-tag">4.0×20mm</span><span class="pf-size-tag">4.0×30mm</span>
+          <span class="pf-size-tag">4.0×40mm</span><span class="pf-size-tag">4.0×50mm</span><span class="pf-size-tag">4.0×60mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cancellous Screw 6.5mm Full Thread</div>
+        <div class="pf-desc">Sekrup cancellous besar 6.5mm Full Thread untuk fiksasi tulang besar seperti femur dan tibia proximal.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">6.5×30mm</span><span class="pf-size-tag">6.5×40mm</span><span class="pf-size-tag">6.5×50mm</span>
+          <span class="pf-size-tag">6.5×65mm</span><span class="pf-size-tag">6.5×80mm</span><span class="pf-size-tag">6.5×100mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Cancellous Screw 6.5mm (32mm & 16mm Thread)</div>
+        <div class="pf-desc">Varian cancellous screw 6.5mm dengan panjang thread 32mm dan 16mm, kisaran 30–110mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">6.5×30mm</span><span class="pf-size-tag">6.5×45mm</span><span class="pf-size-tag">6.5×60mm</span>
+          <span class="pf-size-tag">6.5×75mm</span><span class="pf-size-tag">6.5×90mm</span><span class="pf-size-tag">6.5×110mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🔒</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Locking Screw 3.5mm</div>
+        <div class="pf-desc">Sekrup locking 3.5mm yang terkunci dengan locking plate untuk stabilisasi yang lebih kuat dan stabil.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">3.5×10mm</span><span class="pf-size-tag">3.5×12mm</span><span class="pf-size-tag">3.5×16mm</span>
+          <span class="pf-size-tag">3.5×20mm</span><span class="pf-size-tag">3.5×24mm</span><span class="pf-size-tag">3.5×26mm</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🔒</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Locking Screw 5.0mm Full Thread</div>
+        <div class="pf-desc">Sekrup locking besar 5.0mm Full Thread untuk fiksasi tulang besar dengan sistem locking plate. Kisaran panjang 12–85mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">5.0×12mm</span><span class="pf-size-tag">5.0×20mm</span><span class="pf-size-tag">5.0×30mm</span>
+          <span class="pf-size-tag">5.0×40mm</span><span class="pf-size-tag">5.0×55mm</span><span class="pf-size-tag">5.0×70mm</span>
+          <span class="pf-size-tag">5.0×85mm</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">🦿</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Malloelar Screw 4.5mm</div>
+        <div class="pf-desc">Sekrup khusus untuk fiksasi area maleolar. Tersedia dengan panjang 20mm hingga 70mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">4.5×20mm</span><span class="pf-size-tag">4.5×25mm</span><span class="pf-size-tag">4.5×30mm</span>
+          <span class="pf-size-tag">4.5×40mm</span><span class="pf-size-tag">4.5×55mm</span><span class="pf-size-tag">4.5×70mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <div class="product-full-card" data-cat="screw">
+        <div class="pf-icon">📌</div>
+        <div class="pf-cat">Bone Screw</div>
+        <div class="pf-name">Schanz Screw 5.0mm</div>
+        <div class="pf-desc">Pin Schanz untuk fiksasi eksternal, tersedia dalam panjang 100mm hingga 250mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">5.0×100mm</span><span class="pf-size-tag">5.0×120mm</span><span class="pf-size-tag">5.0×150mm</span>
+          <span class="pf-size-tag">5.0×180mm</span><span class="pf-size-tag">5.0×200mm</span><span class="pf-size-tag">5.0×250mm</span>
+        </div>
+        <span class="pf-badge">✓ Kemenkes AKD</span>
+      </div>
+
+      <!-- BONE PLATES -->
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🔩</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">DCP Plate Series (Narrow / Small / Broad)</div>
+        <div class="pf-desc">Dynamic Compression Plate tersedia dalam 3 lebar (Narrow, Small, Broad) dan varian Locking, mulai 3H hingga 17H.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Narrow DCP 3H–17H</span><span class="pf-size-tag">Small DCP 3H–14H</span><span class="pf-size-tag">Broad DCP 3H–17H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🔩</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">LC-DCP Plate Series</div>
+        <div class="pf-desc">Limited Contact DCP Plate meminimalkan kontak dengan permukaan tulang. Tersedia Narrow, Small, dan Broad versi LC-DCP.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Narrow LC-DCP 3H–17H</span><span class="pf-size-tag">Small LC-DCP 3H–14H</span><span class="pf-size-tag">Broad LC-DCP 3H–17H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🦷</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Mini Plate Series (2.0mm)</div>
+        <div class="pf-desc">Mini Straight Plate dan Mini T Plate 2.0mm untuk fraktur tulang kecil dan rekonstruksi maksilofasial, 4H–10H.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Mini Straight 4H–10H</span><span class="pf-size-tag">Mini T Plate 2H–10H</span>
+          <span class="pf-size-tag">Mini L Plate 95° 2H–10H</span><span class="pf-size-tag">Mini L Plate 135° 2H–10H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🫁</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Acetabular Reconstruction Plate</div>
+        <div class="pf-desc">Plate rekonstruksi asetabular tersedia dalam versi standar dan Locking, 3H hingga 22H, untuk rekonstruksi panggul yang kompleks.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Standar 3H–22H</span><span class="pf-size-tag">Locking 3H–22H</span>
+          <span class="pf-size-tag">Rounded 3H–22H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">💪</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Humerus Proximal Plate Left/Right</div>
+        <div class="pf-desc">Plate proksimal humerus tersedia dalam versi standar dan Locking Left/Right, 3H hingga 12H, untuk fraktur bahu.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Proximal 3H–12H</span><span class="pf-size-tag">Proximal Locking 3H–12H</span>
+          <span class="pf-size-tag">Phillos DCP 3H–12H</span><span class="pf-size-tag">Distal Humerus 3H–18H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🦵</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Distal Femur Plate Left/Right</div>
+        <div class="pf-desc">Plate femur distal untuk rekonstruksi fraktur kondilus femur, tersedia dalam versi standar, LC-DCP, dan Locking, 4H–12H.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Distal Femur 4H–12H</span><span class="pf-size-tag">Distal Femur LC-DCP 4H–12H</span>
+          <span class="pf-size-tag">Distal Femur Locking 4H–12H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🦶</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Distal Tibia Plate Left/Right</div>
+        <div class="pf-desc">Plate tibia distal tersedia dalam varian Lateral, Medial, Fibula, dan Locking Left/Right, 4H hingga 12H.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Lateral 4H–12H</span><span class="pf-size-tag">Medial 4H–12H</span>
+          <span class="pf-size-tag">Fibula 4H–12H</span><span class="pf-size-tag">Locking 4H–12H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🩻</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Clavicle Plate Series</div>
+        <div class="pf-desc">Hook Plate dan S-Plate untuk rekonstruksi klavikula, tersedia Left/Right dengan berbagai jumlah hole.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Clavicle Hook L/R 3H–14H</span><span class="pf-size-tag">Clavicle S Plate L/R 3H–14H</span>
+          <span class="pf-size-tag">Clavicle S Locking L/R 3H–14H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🔩</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Condylar Buttress Plate Left/Right</div>
+        <div class="pf-desc">Plate kondilus untuk rekonstruksi fraktur kondilus, tersedia versi standar, LC-DCP, dan Locking, 4H–18H.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Kondilus 4H–18H</span><span class="pf-size-tag">LC-DCP 4H–18H</span>
+          <span class="pf-size-tag">Locking 4H–18H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Angle Blade Plate 95° & 135°</div>
+        <div class="pf-desc">Blade plate dengan sudut 95° dan 135° untuk fiksasi fraktur intertrochanteric dan subtrochanteric femur.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">95° 3H–18H</span><span class="pf-size-tag">135° 3H–18H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🦴</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Dynamic Hip Screw (DHS) Plate</div>
+        <div class="pf-desc">Plate DHS untuk fiksasi fraktur hip. Tersedia 3 hingga 15 hole untuk berbagai kondisi fraktur panggul.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">DHS 3H</span><span class="pf-size-tag">DHS 5H</span><span class="pf-size-tag">DHS 7H</span>
+          <span class="pf-size-tag">DHS 9H</span><span class="pf-size-tag">DHS 12H</span><span class="pf-size-tag">DHS 15H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🫀</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Rib Clips Plate</div>
+        <div class="pf-desc">Plate khusus untuk fiksasi fraktur iga (tulang rusuk). Tersedia ukuran 12mm hingga 22mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">12mm</span><span class="pf-size-tag">14mm</span><span class="pf-size-tag">16mm</span>
+          <span class="pf-size-tag">18mm</span><span class="pf-size-tag">20mm</span><span class="pf-size-tag">22mm</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🦷</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Mandible Plate</div>
+        <div class="pf-desc">Plate mandibula untuk rekonstruksi rahang bawah pascatrauma atau operasi. Tersedia 4H hingga 22H.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">4H–10H</span><span class="pf-size-tag">11H–15H</span><span class="pf-size-tag">16H–22H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">🦵</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Proximal Femur Plate Left/Right</div>
+        <div class="pf-desc">Plate femur proksimal tersedia dalam versi LC-DCP dan Locking Left/Right, 3H–12H untuk rekonstruksi hip kompleks.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">LC-DCP 3H–12H</span><span class="pf-size-tag">Locking 3H–12H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <div class="product-full-card" data-cat="plate">
+        <div class="pf-icon">✋</div>
+        <div class="pf-cat">Bone Plate</div>
+        <div class="pf-name">Distal Volar Plate Left/Right</div>
+        <div class="pf-desc">Plate volar distal untuk fraktur radius distal, tersedia versi standar dan Locking Left/Right, 3H–7H.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Volar 3H–7H</span><span class="pf-size-tag">Volar Locking 3H–7H</span>
+        </div>
+        <span class="pf-badge">✓ TKDN Certified</span>
+      </div>
+
+      <!-- WIRE -->
+      <div class="product-full-card" data-cat="wire">
+        <div class="pf-icon">〰️</div>
+        <div class="pf-cat">Wire</div>
+        <div class="pf-name">Cerclage Wire / SS Coilwire</div>
+        <div class="pf-desc">Kawat cerclage stainless steel untuk pengikatan tulang. Tersedia dalam diameter 0.4mm hingga 2.0mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">0.4mm</span><span class="pf-size-tag">0.6mm</span><span class="pf-size-tag">0.8mm</span>
+          <span class="pf-size-tag">1.0mm</span><span class="pf-size-tag">1.2mm</span><span class="pf-size-tag">1.4mm</span>
+          <span class="pf-size-tag">1.6mm</span><span class="pf-size-tag">1.8mm</span><span class="pf-size-tag">2.0mm</span>
+        </div>
+        <span class="pf-badge">✓ Medical Grade SS</span>
+      </div>
+
+      <div class="product-full-card" data-cat="wire">
+        <div class="pf-icon">📌</div>
+        <div class="pf-cat">Wire</div>
+        <div class="pf-name">Kirschner Wire (K-Wire)</div>
+        <div class="pf-desc">K-Wire untuk fiksasi sementara dan permanen fraktur tulang. Tersedia diameter 0.8mm hingga 2.5mm.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">0.8mm</span><span class="pf-size-tag">1.0mm</span><span class="pf-size-tag">1.2mm</span>
+          <span class="pf-size-tag">1.4mm</span><span class="pf-size-tag">1.6mm</span><span class="pf-size-tag">1.8mm</span>
+          <span class="pf-size-tag">2.0mm</span><span class="pf-size-tag">2.2mm</span><span class="pf-size-tag">2.5mm</span>
+        </div>
+        <span class="pf-badge">✓ Medical Grade SS</span>
+      </div>
+
+      <div class="product-full-card" data-cat="wire">
+        <div class="pf-icon">🔩</div>
+        <div class="pf-cat">Aksesori</div>
+        <div class="pf-name">Ring Washer</div>
+        <div class="pf-desc">Cincin washer stainless steel untuk digunakan bersama sekrup ortopedi. Tersedia tiga ukuran standar.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">3.5mm</span><span class="pf-size-tag">4.0mm</span><span class="pf-size-tag">4.5mm</span>
+        </div>
+        <span class="pf-badge">✓ Medical Grade SS</span>
+      </div>
+
+      <!-- INSTRUMENT -->
+      <div class="product-full-card" data-cat="instrument">
+        <div class="pf-icon">🔧</div>
+        <div class="pf-cat">Instrument Set</div>
+        <div class="pf-name">Basic Orthopedic Instrument Set</div>
+        <div class="pf-desc">Set instrumen bedah ortopedi lengkap berisi screwdriver, drill bit, countersink, tap, sleeve, drill guide, bending tools, socket wrench, dan lainnya.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">Screwdriver 3.5mm</span><span class="pf-size-tag">Drill Bit 3.2mm</span><span class="pf-size-tag">Drill Bit 4.5mm</span>
+          <span class="pf-size-tag">Countersink</span><span class="pf-size-tag">Tap 4.5mm</span><span class="pf-size-tag">Bending Press</span>
+        </div>
+        <span class="pf-badge">✓ Made in Indonesia</span>
+      </div>
+
+      <div class="product-full-card" data-cat="instrument">
+        <div class="pf-icon">📦</div>
+        <div class="pf-cat">Kontainer Sterilisasi</div>
+        <div class="pf-name">Sterilization Container Set</div>
+        <div class="pf-desc">Kontainer penyimpanan dan sterilisasi instrumen ortopedi dalam berbagai ukuran, diproduksi dari material berkualitas tinggi.</div>
+        <div class="pf-sizes">
+          <span class="pf-size-tag">36×5cm (Silinder)</span><span class="pf-size-tag">40×15×5cm (Tray)</span>
+          <span class="pf-size-tag">49×44.5×2.5cm</span><span class="pf-size-tag">12×14×8cm</span>
+          <span class="pf-size-tag">23×19×13cm</span><span class="pf-size-tag">41×21.5×13cm</span>
+        </div>
+        <span class="pf-badge">✓ Made in Indonesia</span>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>PT. Indonesia Teknologi Medisins</h3>
+        <p class="tagline">ITEKMED · Implan Ortopedi Presisi</p>
+        <p>Manufaktur dan supplier alat kesehatan implan ortopedi berkualitas tinggi, karya anak bangsa Indonesia.</p>
+      </div>
+      <div class="footer-col"><h4>Navigasi</h4><ul class="footer-links">
+        <li><a onclick="showPage('home')">Beranda</a></li>
+        <li><a onclick="showPage('about')">Tentang Kami</a></li>
+        <li><a onclick="showPage('products')">Produk</a></li>
+        <li><a onclick="showPage('certs')">Sertifikasi</a></li>
+        <li><a onclick="showPage('contact')">Kontak</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Kontak</h4>
+        <div class="footer-contact-item"><span>📍</span><span>Jl. Industri IV No.16, Semarang</span></div>
+        <div class="footer-contact-item"><span>📞</span><span>0822-2656-4599</span></div>
+        <div class="footer-contact-item"><span>✉️</span><span>ptindotek.jateng@gmail.com</span></div>
+      </div>
+      <div class="footer-col"><h4>Download</h4><ul class="footer-links">
+        <li><a>📄 Katalog Produk</a></li>
+        <li><a>📋 Profil Perusahaan</a></li>
+        <li><a>📜 Sertifikat CPAKB</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PT. Indonesia Teknologi Medisins. Hak cipta dilindungi.</p>
+      <div class="footer-bottom-badges">
+        <span class="footer-mini-badge">CPAKB</span><span class="footer-mini-badge">TKDN</span><span class="footer-mini-badge">e-Katalog LKPP</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- end page-products -->
+
+
+<!-- ========== PAGE: CERTIFICATIONS ========== -->
+<div class="page" id="page-certs">
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label" style="justify-content:center">Legalitas & Kepercayaan</div>
+      <h1>Sertifikasi & <span style="color:var(--teal);font-style:italic">Legalitas</span></h1>
+      <p>Seluruh produk dan proses produksi PT. ITEKMED telah memenuhi standar regulasi alat kesehatan nasional yang ketat.</p>
+    </div>
+  </div>
+
+  <section class="certs-page">
+    <div style="max-width:1200px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:1rem">
+        <div class="section-label" style="justify-content:center">Sertifikasi Resmi</div>
+        <h2 class="section-title" style="text-align:center">Diakui oleh <span>Pemerintah RI</span></h2>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-card-icon" style="background:linear-gradient(135deg,rgba(75,195,130,0.15),rgba(13,124,102,0.2))">🏆</div>
+          <h3>Sertifikat CPAKB</h3>
+          <span class="cert-card-num">PB-UMKU: 060622003947900090010</span>
+          <p>Sertifikat Cara Pembuatan Alat Kesehatan yang Baik (CPAKB) diterbitkan oleh Kementerian Kesehatan RI. Membuktikan bahwa seluruh proses produksi kami memenuhi standar mutu yang ditetapkan.</p>
+          <div class="cert-card-valid">✅ Valid – Diterbitkan 16 Juni 2025</div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-card-icon" style="background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(160,120,42,0.2))">📜</div>
+          <h3>Izin Edar AKD – Bone Screw</h3>
+          <span class="cert-card-num">KEMENKES RI AKD 21302520387</span>
+          <p>Nomor Izin Edar resmi untuk produk INDOTEK Bone Screw (smooth or threaded metallic bone fixation fastener). Kategori Peralatan Ortopedi Prostetik, berlaku hingga 26 Agustus 2030.</p>
+          <div class="cert-card-valid">✅ Berlaku s.d. 26 Agustus 2030</div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-card-icon" style="background:linear-gradient(135deg,rgba(74,144,217,0.15),rgba(43,108,176,0.2))">📜</div>
+          <h3>Izin Edar AKD – Bone Plate</h3>
+          <span class="cert-card-num">KEMENKES RI AKD 21302520388</span>
+          <p>Nomor Izin Edar resmi untuk produk INDOTEK Bone Plate (metallic bone fixation appliances and accessories). Kategori Peralatan Ortopedi Prostetik, berlaku hingga 26 Agustus 2030.</p>
+          <div class="cert-card-valid">✅ Berlaku s.d. 26 Agustus 2030</div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-card-icon" style="background:linear-gradient(135deg,rgba(220,53,69,0.1),rgba(180,30,50,0.15))">🇮🇩</div>
+          <h3>Sertifikat TKDN – Bone Screw</h3>
+          <span class="cert-card-num">No. 6462/TKDN/IK/XI/2023</span>
+          <p>Sertifikat Tingkat Komponen Dalam Negeri (TKDN) membuktikan bahwa produk Bone Screw INDOTEK memiliki kandungan komponen lokal yang memenuhi syarat pengadaan pemerintah.</p>
+          <div class="cert-card-valid">✅ Diterbitkan November 2023</div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-card-icon" style="background:linear-gradient(135deg,rgba(220,53,69,0.1),rgba(180,30,50,0.15))">🇮🇩</div>
+          <h3>Sertifikat TKDN – Bone Plate</h3>
+          <span class="cert-card-num">No. 7087/TKDN/IK/XI/2023</span>
+          <p>Sertifikat TKDN untuk produk Bone Plate INDOTEK. Memungkinkan produk kami diutamakan dalam proses pengadaan barang/jasa pemerintah sesuai regulasi P3DN.</p>
+          <div class="cert-card-valid">✅ Diterbitkan November 2023</div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-card-icon" style="background:linear-gradient(135deg,rgba(13,124,102,0.12),rgba(11,37,69,0.15))">🛒</div>
+          <h3>e-Katalog LKPP</h3>
+          <span class="cert-card-num">Terdaftar Resmi</span>
+          <p>Produk INDOTEK telah terdaftar di Sistem e-Katalog LKPP (Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah), memudahkan rumah sakit pemerintah dan instansi negara untuk melakukan pengadaan langsung.</p>
+          <div class="cert-card-valid">✅ Aktif di e-Katalog LKPP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGALITAS TABLE -->
+  <div class="legalitas-section">
+    <div class="legalitas-container">
+      <div class="section-label">Dokumen Legalitas</div>
+      <h2 class="section-title">Perizinan <span>Lengkap</span></h2>
+      <table class="legalitas-table">
+        <thead>
+          <tr>
+            <th>Jenis Perizinan</th>
+            <th>Nomor / Kode</th>
+            <th>Diterbitkan Oleh</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nomor Induk Berusaha (NIB)</td>
+            <td>0606220039479</td>
+            <td>OSS – Pemerintah RI</td>
+            <td><span class="status-badge">● Aktif</span></td>
+          </tr>
+          <tr>
+            <td>Sertifikat CPAKB</td>
+            <td>PB-UMKU: 060622003947900090010</td>
+            <td>Kementerian Kesehatan RI</td>
+            <td><span class="status-badge">● Aktif</span></td>
+          </tr>
+          <tr>
+            <td>Izin Edar AKD – Bone Screw</td>
+            <td>KEMENKES RI AKD 21302520387</td>
+            <td>Kementerian Kesehatan RI</td>
+            <td><span class="status-badge">● s.d. Agustus 2030</span></td>
+          </tr>
+          <tr>
+            <td>Izin Edar AKD – Bone Plate</td>
+            <td>KEMENKES RI AKD 21302520388</td>
+            <td>Kementerian Kesehatan RI</td>
+            <td><span class="status-badge">● s.d. Agustus 2030</span></td>
+          </tr>
+          <tr>
+            <td>Sertifikat TKDN – Bone Screw</td>
+            <td>6462/TKDN/IK/XI/2023</td>
+            <td>Kementerian Perindustrian RI</td>
+            <td><span class="status-badge">● Aktif</span></td>
+          </tr>
+          <tr>
+            <td>Sertifikat TKDN – Bone Plate</td>
+            <td>7087/TKDN/IK/XI/2023</td>
+            <td>Kementerian Perindustrian RI</td>
+            <td><span class="status-badge">● Aktif</span></td>
+          </tr>
+          <tr>
+            <td>e-Katalog LKPP</td>
+            <td>Terdaftar Resmi</td>
+            <td>LKPP – Pemerintah RI</td>
+            <td><span class="status-badge">● Aktif</span></td>
+          </tr>
+          <tr>
+            <td>SK Pengesahan Badan Hukum</td>
+            <td>AHU-0006761.AH.01.02.Tahun 2025</td>
+            <td>Kemenkumham RI</td>
+            <td><span class="status-badge">● 5 Feb 2025</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>PT. Indonesia Teknologi Medisins</h3>
+        <p class="tagline">ITEKMED · Implan Ortopedi Presisi</p>
+        <p>Manufaktur dan supplier alat kesehatan implan ortopedi berkualitas tinggi, karya anak bangsa Indonesia.</p>
+      </div>
+      <div class="footer-col"><h4>Navigasi</h4><ul class="footer-links">
+        <li><a onclick="showPage('home')">Beranda</a></li>
+        <li><a onclick="showPage('about')">Tentang Kami</a></li>
+        <li><a onclick="showPage('products')">Produk</a></li>
+        <li><a onclick="showPage('certs')">Sertifikasi</a></li>
+        <li><a onclick="showPage('contact')">Kontak</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Kontak</h4>
+        <div class="footer-contact-item"><span>📍</span><span>Jl. Industri IV No.16, Semarang</span></div>
+        <div class="footer-contact-item"><span>📞</span><span>0822-2656-4599</span></div>
+        <div class="footer-contact-item"><span>✉️</span><span>ptindotek.jateng@gmail.com</span></div>
+      </div>
+      <div class="footer-col"><h4>Sertifikasi</h4><ul class="footer-links">
+        <li><a>CPAKB Kemenkes</a></li>
+        <li><a>AKD 21302520387</a></li>
+        <li><a>AKD 21302520388</a></li>
+        <li><a>TKDN Certified</a></li>
+        <li><a>e-Katalog LKPP</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PT. Indonesia Teknologi Medisins. Hak cipta dilindungi.</p>
+      <div class="footer-bottom-badges">
+        <span class="footer-mini-badge">CPAKB</span><span class="footer-mini-badge">TKDN</span><span class="footer-mini-badge">e-Katalog LKPP</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- end page-certs -->
+
+
+<!-- ========== PAGE: CONTACT ========== -->
+<div class="page" id="page-contact">
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label" style="justify-content:center">Hubungi Kami</div>
+      <h1>Mari <span style="color:var(--teal);font-style:italic">Berkolaborasi</span></h1>
+      <p>Kami siap melayani kebutuhan pengadaan implan ortopedi Anda. Hubungi tim kami untuk informasi produk, penawaran harga, atau kerja sama distribusi.</p>
+    </div>
+  </div>
+
+  <section class="contact-page">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Informasi Kontak PT. ITEKMED</h3>
+        <p>Tim kami siap membantu Anda dalam pengadaan implan ortopedi untuk kebutuhan rumah sakit, klinik, maupun mitra distribusi. Jangan ragu untuk menghubungi kami.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Alamat Pabrik & Kantor</strong>
+              <span>Jalan Industri Kawasan LIK Blok IV Nomor 16, Desa/Kelurahan Muktiharjo Lor, Kecamatan Genuk, Kota Semarang, Jawa Tengah 50111</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <strong>Nomor Telepon</strong>
+              <span>0822-2656-4599 (WhatsApp)<br>0882-0062-51909</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>ptindotek.jateng@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <strong>Jam Operasional</strong>
+              <span>Senin – Jumat: 08.00 – 17.00 WIB<br>Sabtu: 08.00 – 13.00 WIB</span>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/6282226564599" class="wa-btn" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat WhatsApp Sekarang
+        </a>
+      </div>
+
+      <div class="contact-form-wrap">
+        <h3>Kirim Pesan / Permintaan Penawaran</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" placeholder="dr. Ahmad Fauzi, Sp.OT">
+          </div>
+          <div class="form-group">
+            <label>Nama Institusi *</label>
+            <input type="text" placeholder="RS. Umum Daerah Semarang">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nomor WhatsApp *</label>
+            <input type="tel" placeholder="0812-xxxx-xxxx">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="email@institusi.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Keperluan *</label>
+          <select>
+            <option value="">-- Pilih Keperluan --</option>
+            <option>Permintaan Penawaran Harga</option>
+            <option>Informasi Produk</option>
+            <option>Kemitraan / Distribusi</option>
+            <option>Pengadaan Melalui e-Katalog</option>
+            <option>Konsultasi Teknis</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Produk yang Diminati</label>
+          <input type="text" placeholder="Contoh: Cortical Screw 3.5mm, DCP Plate 8H">
+        </div>
+        <div class="form-group">
+          <label>Pesan / Keterangan Tambahan</label>
+          <textarea placeholder="Tuliskan detail kebutuhan Anda, termasuk estimasi jumlah, spesifikasi khusus, atau pertanyaan lainnya..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">📨 Kirim Pesan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <div class="map-section">
+    <div class="map-container">
+      <div class="section-label">Lokasi Kami</div>
+      <h2 class="section-title">Temukan <span>Kami</span></h2>
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.1234567890!2d110.4634!3d-6.9789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708c7b1234abcd%3A0x5678ef9012345678!2sKawasan%20Industri%20LIK%2C%20Genuk%2C%20Semarang!5e0!3m2!1sid!2sid!4v1234567890"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>PT. Indonesia Teknologi Medisins</h3>
+        <p class="tagline">ITEKMED · Implan Ortopedi Presisi</p>
+        <p>Manufaktur dan supplier alat kesehatan implan ortopedi berkualitas tinggi, karya anak bangsa Indonesia.</p>
+      </div>
+      <div class="footer-col"><h4>Navigasi</h4><ul class="footer-links">
+        <li><a onclick="showPage('home')">Beranda</a></li>
+        <li><a onclick="showPage('about')">Tentang Kami</a></li>
+        <li><a onclick="showPage('products')">Produk</a></li>
+        <li><a onclick="showPage('certs')">Sertifikasi</a></li>
+        <li><a onclick="showPage('contact')">Kontak</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Kontak</h4>
+        <div class="footer-contact-item"><span>📍</span><span>Jl. Industri IV No.16, Semarang</span></div>
+        <div class="footer-contact-item"><span>📞</span><span>0822-2656-4599</span></div>
+        <div class="footer-contact-item"><span>✉️</span><span>ptindotek.jateng@gmail.com</span></div>
+      </div>
+      <div class="footer-col"><h4>Sertifikasi</h4><ul class="footer-links">
+        <li><a>CPAKB Kemenkes</a></li>
+        <li><a>AKD 21302520387</a></li>
+        <li><a>AKD 21302520388</a></li>
+        <li><a>TKDN Certified</a></li>
+        <li><a>e-Katalog LKPP</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PT. Indonesia Teknologi Medisins. Hak cipta dilindungi.</p>
+      <div class="footer-bottom-badges">
+        <span class="footer-mini-badge">CPAKB</span><span class="footer-mini-badge">TKDN</span><span class="footer-mini-badge">e-Katalog LKPP</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- end page-contact -->
+
+
+<script>
+  // ===== PAGE NAVIGATION =====
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.classList.toggle('active', l.dataset.page === pageId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    initAnimations();
+    if (pageId === 'home') initCounters();
+  }
+
+  // ===== NAVBAR SCROLL =====
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ===== MOBILE MENU =====
+  function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ===== FILTER PRODUCTS =====
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-full-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  // ===== SCROLL ANIMATIONS =====
+  function initAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => {
+      el.classList.remove('visible');
+      observer.observe(el);
+    });
+  }
+
+  // ===== COUNTER ANIMATION =====
+  function animateCounter(el, target, duration = 2000) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        el.textContent = target + (target >= 100 ? '+' : '');
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(start);
+      }
+    }, 16);
+  }
+
+  function initCounters() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = parseInt(entry.target.dataset.target);
+          animateCounter(entry.target, target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-target]').forEach(el => observer.observe(el));
+  }
+
+  // ===== FORM SUBMIT =====
+  function submitForm() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✅ Pesan Terkirim!';
+    btn.style.background = '#25D366';
+    setTimeout(() => {
+      btn.textContent = '📨 Kirim Pesan';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // ===== INIT =====
+  document.addEventListener('DOMContentLoaded', () => {
+    initAnimations();
+    initCounters();
+  });
+</script>
+</body>
+</html>
